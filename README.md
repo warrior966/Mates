@@ -18,40 +18,28 @@ En `index.html`, busca `const firebaseConfig` y sustituye los cuatro marcadores 
 
 Esta configuración web identifica el proyecto; no es una contraseña ni un secreto. La seguridad de los comentarios está en las reglas de Firestore y en la función del servidor. No pongas claves de cuentas de servicio ni contraseñas en `index.html`.
 
-### 3. Instalar herramientas y seleccionar el proyecto
+### 3. Configurar secretos de GitHub Actions
 
-Instala Node.js 20 o posterior y Firebase CLI. Después, desde la carpeta del repositorio:
+En el repositorio de GitHub, abre **Settings → Secrets and variables → Actions → New repository secret** y crea estos tres secretos:
 
-```bash
-npm install -g firebase-tools
-firebase login
-firebase use --add
-```
+- `COMMENTS_ACCESS_CODE`: el código privado que las personas autorizadas introducirán en la pestaña Comentarios.
+- `FIREBASE_PROJECT_ID`: el ID del proyecto Firebase (no el nombre visible).
+- `FIREBASE_SERVICE_ACCOUNT`: el contenido JSON de una cuenta de servicio de Google Cloud con permisos para desplegar Cloud Functions, administrar secretos de Secret Manager y actualizar reglas de Firestore.
 
-Selecciona el proyecto que acabas de crear y asígnale el alias `default`.
+No publiques el JSON de la cuenta de servicio ni el código de acceso. No los añadas a archivos del repositorio ni los pegues en conversaciones. La cuenta de servicio debe tener solo los permisos necesarios; si no sabes cómo crearla o asignarle permisos, pide ayuda al administrador del proyecto.
 
-### 4. Guardar el código de acceso como secreto
+### 4. Desplegar automáticamente
 
-El código que permitirá leer los comentarios se guarda en Firebase Secret Manager, no en GitHub ni en el HTML:
+El workflow `.github/workflows/deploy-firebase.yml` se ejecuta al subir cambios a `main` en los archivos del backend/reglas o al iniciarlo manualmente desde la pestaña **Actions**.
 
-```bash
-firebase functions:secrets:set COMMENTS_ACCESS_CODE
-```
+El workflow:
+1. Se autentica con `FIREBASE_SERVICE_ACCOUNT`.
+2. Copia `COMMENTS_ACCESS_CODE` a Firebase Secret Manager como `COMMENTS_ACCESS_CODE`.
+3. Despliega las funciones y las reglas de Firestore.
 
-La terminal pedirá el valor. Introduce un código largo, difícil de adivinar y compártelo solo con las personas autorizadas. No lo escribas en archivos del repositorio ni lo envíes en un chat.
+No hace falta guardar el código de acceso en el código fuente. Si cambias el valor de `COMMENTS_ACCESS_CODE` en GitHub, vuelve a ejecutar el workflow para actualizar también Firebase Secret Manager.
 
-### 5. Desplegar backend y reglas
-
-```bash
-cd functions
-npm install
-cd ..
-firebase deploy --only functions,firestore:rules
-```
-
-Al terminar, las funciones `submitComment` y `getComments` estarán disponibles en la región `europe-west1`. Los comentarios se guardan en la colección `comments`.
-
-### 6. Publicar la web y probar
+### 5. Publicar la web y probar
 
 Publica `index.html` donde alojes la web (por ejemplo GitHub Pages) y prueba:
 - En **Comentarios**, enviar un comentario sin código.
