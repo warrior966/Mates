@@ -1,9 +1,27 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // All reads and writes go through Cloud Functions.
+    function isAdmin() {
+      // Sustituye UID_DEL_ADMIN por el UID de tu usuario en Firebase Authentication.
+      return request.auth != null && request.auth.uid == "UID_DEL_ADMIN";
+    }
+
     match /comments/{commentId} {
-      allow read, write: if false;
+      // Cualquier visitante puede publicar comentarios pendientes de aprobación.
+      allow create: if request.resource.data.keys().hasOnly(['name', 'body', 'public', 'createdAt'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() <= 40
+        && request.resource.data.body is string
+        && request.resource.data.body.size() > 0
+        && request.resource.data.body.size() <= 1000
+        && request.resource.data.public == false
+        && request.resource.data.createdAt == request.time;
+
+      // Visitantes solo leen comentarios aprobados; el administrador puede leerlos todos.
+      allow read: if (resource.data.public == true) || isAdmin();
+
+      // Solo el administrador puede aprobar, retirar o eliminar comentarios.
+      allow update, delete: if isAdmin();
     }
   }
 }
