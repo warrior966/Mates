@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#172554">
+<title>Mates · Estudia y examínate</title>
+<style>
+:root{--ink:#172554;--muted:#64748b;--paper:#f8fafc;--line:#e2e8f0;--gold:#eab308;--blue:#2563eb;--green:#15803d;--red:#b91c1c}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:#172033;font:16px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(125deg,#172554,#1e40af);color:white;padding:28px 20px 34px}
+.top{max-width:1000px;margin:auto}.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:.75rem;font-weight:800;color:#bfdbfe}
+h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.05;margin:8px 0}.sub{color:#dbeafe;max-width:650px;margin:10px 0 0}
+main{max-width:1000px;margin:-16px auto 60px;padding:0 18px}.shell{background:white;border:1px solid var(--line);border-radius:20px;box-shadow:0 16px 40px #0f172a12;overflow:hidden}
+.tabs{display:flex;gap:8px;padding:14px;border-bottom:1px solid var(--line);background:#fff;flex-wrap:wrap}
+button,.tab{border:0;border-radius:12px;padding:11px 16px;font:inherit;font-weight:750;cursor:pointer;transition:.15s}
+.tab{background:#f1f5f9;color:#334155}.tab[aria-selected=true]{background:var(--ink);color:white}
+button:focus-visible,.tab:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.content{padding:clamp(16px,4vw,30px)}.hidden{display:none!important}
+h2{font-size:1.55rem;margin:0 0 8px;color:var(--ink)}h3{margin:0 0 8px;color:var(--ink)}
+.lead{color:var(--muted);margin:0 0 20px}
+.topic-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.topic{border:1px solid var(--line);border-radius:16px;padding:18px;background:#fff}
+.topic .tag{font-size:.72rem;color:#92400e;background:#fef3c7;border-radius:99px;padding:4px 9px;font-weight:800}
+.topic h3{margin:12px 0 6px}.topic p{margin:0;color:#475569}
+.definition{background:#fffbeb;border:1px solid #e8cb68;border-radius:14px;padding:16px;margin:14px 0}
+.definition strong{color:#713f12}.formula{font-size:1.2rem;font-weight:800;color:#1e3a8a;background:#eff6ff;padding:10px 14px;border-radius:10px;display:inline-block;margin:8px 0}
+ul{padding-left:22px}.note{font-size:.9rem;color:var(--muted)}
+.exam-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.settings{display:flex;align-items:center;gap:10px;background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:.9rem}
+input[type=range]{accent-color:var(--blue);width:110px}
+.question{border:1px solid var(--line);border-radius:15px;padding:16px;margin:14px 0}
+.question label{display:block;font-weight:750;margin-bottom:9px}
+.question textarea{width:100%;min-height:88px;resize:vertical;border:1px solid #cbd5e1;border-radius:10px;padding:11px;font:inherit}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.primary{background:var(--blue);color:white}.secondary{background:#e2e8f0;color:#1e293b}.primary:hover{background:#1d4ed8}.secondary:hover{background:#cbd5e1}
+.result{border-radius:16px;background:#eff6ff;border:1px solid #bfdbfe;padding:18px;margin-top:18px}
+.grade{font-size:2.5rem;font-weight:900;color:#1d4ed8;line-height:1.1}
+.feedback{border-top:1px solid #dbeafe;padding-top:12px;margin-top:12px}
+.good{color:var(--green)}.bad{color:var(--red)}
+footer{text-align:center;color:#94a3b8;font-size:.82rem;padding:18px}
+@media(max-width:560px){header{padding:24px 18px 30px}.tabs{display:grid;grid-template-columns:1fr 1fr}.tab{padding:10px 8px}}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="eyebrow">Tu espacio de matemáticas</div><h1>Aprende. Practica. Domina.</h1><p class="sub">Repasa la teoría con calma y comprueba lo que sabes con un examen que valora tus respuestas paso a paso.</p></div></header>
+<main><div class="shell">
+<nav class="tabs" aria-label="Secciones principales">
+<button class="tab" id="studyTab" aria-selected="true">📚 Estudiar</button>
+<button class="tab" id="examTab" aria-selected="false">✍️ Examinar</button>
+</nav>
+<section class="content" id="study">
+<h2>Teoría para estudiar</h2><p class="lead">Los conceptos de los recuadros amarillos de tus fotos, organizados por tema.</p>
+<div class="topic-grid">
+<article class="topic"><span class="tag">TEMA 1</span><h3>Expresión algebraica</h3>
+<div class="definition"><strong>Una expresión algebraica</strong> es cualquier combinación de números y letras relacionados mediante signos aritméticos.</div>
+<p>Las letras de las expresiones algebraicas se conocen como <strong>variables</strong>, pues pueden tomar cualquier valor.</p>
+<p class="formula">B = (x − 4)y</p><p class="note">En el ejemplo de la foto, x representa el importe que se cobra por menú e y el número de comensales.</p>
+</article>
+<article class="topic"><span class="tag">TEMA 2</span><h3>Monomio</h3>
+<div class="definition"><strong>Un monomio</strong> es una expresión algebraica que consta del producto de un número (<strong>coeficiente</strong>) por una o varias variables (<strong>parte literal</strong>).</div>
+<div class="definition"><strong>El grado de un monomio</strong> es la suma de los exponentes (que solo pueden ser números naturales) de la parte literal.</div>
+<p>Dos o más monomios son <strong>semejantes</strong> si tienen la misma parte literal.</p>
+<p class="formula">x³y², −x³y², 4x³y²</p><p class="note">Son semejantes porque comparten la parte literal x³y².</p>
+</article>
+<article class="topic"><span class="tag">TEMA 3</span><h3>Polinomio</h3>
+<div class="definition"><strong>Un polinomio</strong> es una expresión algebraica compuesta por la suma o resta de dos o más monomios. A los monomios no semejantes que lo componen se les llama <strong>términos</strong>.</div>
+<p>El término que no tiene parte literal se conoce como <strong>término independiente</strong>, pues no depende de ninguna variable y tiene un valor fijo.</p>
+<p><strong>El grado de un polinomio</strong> viene dado por el mayor grado de los monomios que lo componen.</p>
+<p><strong>El valor numérico</strong> de un polinomio es el resultado de sustituir sus variables por números y operar.</p>
+<p>Los polinomios se suelen escribir de forma <strong>ordenada</strong> (de mayor a menor grado) y <strong>reducida</strong> (con todos los monomios semejantes ya operados y reducidos).</p>
+<p class="formula">R(x) = x² − 7x + 6</p>
+</article>
+<article class="topic"><span class="tag">PENDIENTE DE FOTO 4</span><h3>Productos notables</h3><p>Este tema aparecerá aquí cuando añadas la cuarta foto. No he completado sus recuadros ni sus subapartados en negro para no introducir teoría distinta a la de tu libro.</p></article>
+</div></section>
+<section class="content hidden" id="exam">
+<div class="exam-head"><div><h2>Examen de teoría</h2><p class="lead">Responde con tus palabras. Cada respuesta se puntúa de 0 a 10 y después se calcula la media.</p></div>
+<label class="settings">Margen de tolerancia <input id="tolerance" type="range" min="0" max="1.5" step=".25" value=".5"><strong id="tolValue">±0,5</strong></label></div>
+<div id="questions"></div>
+<div class="actions"><button class="primary" id="gradeBtn">Corregir examen</button><button class="secondary" id="clearBtn">Borrar respuestas</button></div>
+<div id="result" class="result hidden" aria-live="polite"></div>
+<p class="note">Corrección automática orientativa: se buscan ideas clave y expresiones equivalentes definidas en la rúbrica. No es una IA; una respuesta correcta escrita de otra forma podría necesitar revisión manual.</p>
+</section>
+</div><footer>Hecho para estudiar matemáticas · Tus respuestas se corrigen en este dispositivo.</footer></main>
+<script>
+const questions = [
+ {id:"q1",topic:"Expresión algebraica",q:"¿Qué es una expresión algebraica?",criteria:[["combinación","combinacion","mezcla"],["números","numeros"],["letras","variables"],["signos aritméticos","signos aritmeticos","operaciones","operaciones aritméticas"]],weight:[2.5,2,2,3.5]},
+ {id:"q2",topic:"Expresión algebraica",q:"¿Cómo se llaman las letras de una expresión algebraica y por qué?",criteria:[["variables"],["cualquier valor","cualquier valor","distintos valores","pueden tomar"]],weight:[5,5]},
+ {id:"q3",topic:"Monomio",q:"Define qué es un monomio.",criteria:[["expresión algebraica","expresion algebraica"],["producto","multiplicación","multiplicacion"],["número","numero","coeficiente"],["variables","parte literal","parte literal"]],weight:[2,2,3,3]},
+ {id:"q4",topic:"Monomio",q:"¿Qué es el coeficiente y qué es la parte literal?",criteria:[["número","numero"],["variables","letras"],["coeficiente"],["parte literal","parte literal"]],weight:[2.5,2.5,2.5,2.5]},
+ {id:"q5",topic:"Monomio",q:"¿Cómo se calcula el grado de un monomio?",criteria:[["suma"],["exponentes"],["parte literal"]],weight:[3,4,3]},
+ {id:"q6",topic:"Monomio",q:"¿Cuándo son semejantes dos o más monomios?",criteria:[["misma"],["parte literal"]],weight:[4,6]},
+ {id:"q7",topic:"Polinomio",q:"¿Qué es un polinomio y cómo se llaman los monomios que lo componen?",criteria:[["expresión algebraica","expresion algebraica"],["suma","resta"],["dos o más","dos o mas","varios"],["términos","terminos"]],weight:[2,3,2,3]},
+ {id:"q8",topic:"Polinomio",q:"¿Qué es el término independiente?",criteria:[["no tiene parte literal","sin parte literal"],["no depende de ninguna variable","no depende"],["valor fijo","fijo"]],weight:[4,3,3]},
+ {id:"q9",topic:"Polinomio",q:"¿Cómo se determina el grado de un polinomio?",criteria:[["mayor grado","grado mayor"],["monomios","términos","terminos"],["lo componen","que lo componen"]],weight:[5,3,2]},
+ {id:"q10",topic:"Polinomio",q:"¿Qué es el valor numérico de un polinomio?",criteria:[["sustituir","sustitución","sustitucion"],["variables"],["números","numeros"],["operar","resultado"]],weight:[3,2,2,3]},
+ {id:"q11",topic:"Polinomio",q:"¿Qué significa que un polinomio esté ordenado y reducido?",criteria:[["mayor a menor grado","mayor grado","orden"],["monomios semejantes","semejantes"],["operados","operar","reducidos","reducida"]],weight:[3,3,4]}
+];
+const norm=s=>s.toLocaleLowerCase("es").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9³²]+/g," ").trim();
+const questionsEl=document.getElementById("questions");
+questions.forEach((q,i)=>{const box=document.createElement("div");box.className="question";box.innerHTML='<label for="'+q.id+'">'+(i+1)+'. '+q.q+'</label><textarea id="'+q.id+'" placeholder="Escribe aquí tu respuesta..."></textarea><div class="note">'+q.topic+'</div>';questionsEl.appendChild(box)});
+function scoreAnswer(answer,q){
+ const a=norm(answer);if(!a)return {score:0,found:0,total:q.criteria.length};
+ let points=0,possible=0,found=0;
+ q.criteria.forEach((variants,i)=>{const w=q.weight[i];possible+=w;const hit=variants.some(v=>a.includes(norm(v)));if(hit){points+=w;found++}});
+ // Small partial credit for meaningful content, without giving credit to empty/off-topic text.
+ const words=a.split(/\s+/).filter(w=>w.length>3);
+ const partial=Math.min(0.8,Math.max(0,words.length-3)*0.08);
+ const raw=Math.min(10,(points+partial)/possible*10);
+ return {score:Math.round(raw*10)/10,found,total:q.criteria.length};
+}
+document.getElementById("gradeBtn").addEventListener("click",()=>{
+ let total=0,filled=0;const details=questions.map((q,i)=>{const answer=document.getElementById(q.id).value;const r=scoreAnswer(answer,q);total+=r.score;if(answer.trim())filled++;return {...r,q,answer}});
+ const avg=filled?Math.round((total/questions.length)*10)/10:0;
+ const tol=Number(document.getElementById("tolerance").value);
+ const low=Math.max(0,Math.round((avg-tol)*10)/10),high=Math.min(10,Math.round((avg+tol)*10)/10);
+ const result=document.getElementById("result");result.classList.remove("hidden");
+ result.innerHTML='<div class="grade">'+avg.toFixed(1).replace(".",",")+'/10</div><strong>Rango orientativo: '+low.toFixed(1).replace(".",",")+' – '+high.toFixed(1).replace(".",",")+'</strong><p>Has respondido '+filled+' de '+questions.length+' preguntas. La nota se calcula sobre el examen completo; las preguntas en blanco cuentan como 0.</p><div class="feedback"><h3>Desglose</h3>'+details.map((d,i)=>'<p><strong>'+(i+1)+'. '+d.q.topic+': '+d.score.toFixed(1).replace(".",",")+'/10</strong> · '+d.found+'/'+d.total+' ideas clave detectadas'+(d.answer.trim()?'':' <span class="bad">(en blanco)</span>')+'</p>').join("")+'</div>';
+ result.scrollIntoView({behavior:"smooth",block:"nearest"});
+});
+document.getElementById("clearBtn").addEventListener("click",()=>{questions.forEach(q=>document.getElementById(q.id).value="");document.getElementById("result").classList.add("hidden")});
+document.getElementById("tolerance").addEventListener("input",e=>document.getElementById("tolValue").textContent="±"+Number(e.target.value).toFixed(2).replace(".",","));
+function show(which){const study=which==="study";document.getElementById("study").classList.toggle("hidden",!study);document.getElementById("exam").classList.toggle("hidden",study);document.getElementById("studyTab").setAttribute("aria-selected",String(study));document.getElementById("examTab").setAttribute("aria-selected",String(!study))}
+document.getElementById("studyTab").addEventListener("click",()=>show("study"));document.getElementById("examTab").addEventListener("click",()=>show("exam"));
+</script>
+</body></html>
