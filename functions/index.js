@@ -1,12 +1,11 @@
 const { onCall, HttpsError } = require("firebase-functions/v2/https");
-const { defineSecret } = require("firebase-functions/params");
 const { initializeApp } = require("firebase-admin/app");
 const { getFirestore, FieldValue } = require("firebase-admin/firestore");
 const { timingSafeEqual } = require("node:crypto");
+const { COMMENTS_ACCESS_CODE } = require("./access-code");
 
 initializeApp();
 const db = getFirestore();
-const commentsAccessCode = defineSecret("COMMENTS_ACCESS_CODE");
 
 function validCode(received, expected) {
   if (typeof received !== "string" || !received || !expected) return false;
@@ -30,8 +29,8 @@ exports.submitComment = onCall({ region: "europe-west1" }, async (request) => {
   return { ok: true };
 });
 
-exports.getComments = onCall({ region: "europe-west1", secrets: [commentsAccessCode] }, async (request) => {
-  if (!validCode(request.data?.code, commentsAccessCode.value())) {
+exports.getComments = onCall({ region: "europe-west1" }, async (request) => {
+  if (!validCode(request.data?.code, COMMENTS_ACCESS_CODE)) {
     throw new HttpsError("permission-denied", "Código incorrecto.");
   }
   const snapshot = await db.collection("comments").orderBy("createdAt", "desc").limit(100).get();
