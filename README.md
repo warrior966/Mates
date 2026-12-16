@@ -6,18 +6,19 @@ Aplicación estática de estudio y examen, con comentarios en Firebase Firestore
 
 1. En Firebase Console, crea o abre el proyecto y registra una aplicación web.
 2. En **Firestore Database**, crea la base de datos.
-3. En **Authentication → Sign-in method**, activa el proveedor **Google**.
+3. En **Authentication → Sign-in method**, activa el proveedor **Email/Password**.
 4. En **Authentication → Settings → Authorized domains**, comprueba que el dominio donde publicas Mates está autorizado.
 5. En `index.html`, comprueba que `firebaseConfig` contiene los valores de tu aplicación web.
 
 ## Configurar quién administra los comentarios
 
-1. Publica/abre la web y pulsa **Comentarios → Iniciar sesión con Google** con tu cuenta administradora.
-2. En Firebase Console, abre **Authentication → Users** y copia el **UID** de esa cuenta.
+1. En Firebase Console, abre **Authentication → Users** y pulsa **Add user** para crear tu cuenta administradora con tu correo y una contraseña segura.
+2. En la web, abre **Comentarios** e inicia sesión con ese correo y contraseña.
+3. En Firebase Console → **Authentication → Users**, copia el **UID** de esa cuenta.
 3. En el repositorio, abre `firestore.rules` y sustituye `UID_DEL_ADMIN` por ese UID.
 4. Copia el contenido actualizado de `firestore.rules` en **Firestore Database → Rules** en Firebase Console y pulsa **Publish**.
 
-No compartas tu UID públicamente si no es necesario. Nunca pongas contraseñas ni claves privadas en el repositorio.
+No compartas tu UID públicamente si no es necesario. Nunca pongas tu contraseña ni claves privadas en el repositorio ni las compartas.
 
 ## Cómo funcionan los comentarios
 
