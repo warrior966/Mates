@@ -170,10 +170,10 @@ function renderComment(target,doc,admin){
   if(admin){
     const status=document.createElement("p");status.className="note";status.textContent=c.public?"Visible públicamente":"Pendiente de aprobación";card.append(status);
     const toggle=document.createElement("button");toggle.className=c.public?"secondary":"primary";toggle.textContent=c.public?"Retirar de público":"Hacer público";
-    toggle.addEventListener("click",async()=>{toggle.disabled=true;try{await doc.ref.update({public:!c.public});$("adminStatus").textContent="Estado actualizado."}catch(e){$("adminStatus").textContent="No se pudo actualizar. Revisa las reglas de Firestore."}finally{toggle.disabled=false}});
+    toggle.addEventListener("click",async()=>{toggle.disabled=true;try{await doc.ref.update({public:!c.public});$("adminStatus").textContent="Estado actualizado."}catch(e){console.error("Error actualizando comentario:",e);$("adminStatus").textContent="No se pudo actualizar: "+(e.code||e.message||"error desconocido")+". Comprueba que las reglas publicadas permiten update al UID administrador."}finally{toggle.disabled=false}});
     card.append(toggle);
     const del=document.createElement("button");del.className="secondary";del.textContent="Eliminar";del.style.marginLeft="8px";
-    del.addEventListener("click",async()=>{if(!confirm("¿Eliminar este comentario definitivamente?"))return;del.disabled=true;try{await doc.ref.delete()}catch(e){$("adminStatus").textContent="No se pudo eliminar."}finally{del.disabled=false}});
+    del.addEventListener("click",async()=>{if(!confirm("¿Eliminar este comentario definitivamente?"))return;del.disabled=true;try{await doc.ref.delete()}catch(e){console.error("Error eliminando comentario:",e);$("adminStatus").textContent="No se pudo eliminar: "+(e.code||e.message||"error desconocido")+". Comprueba que las reglas publicadas permiten delete al UID administrador."}finally{del.disabled=false}});
     card.append(del);
   }
   target.append(card);
@@ -216,7 +216,7 @@ if(auth)auth.onAuthStateChanged(async user=>{
    adminUnsubscribe=db.collection("comments").orderBy("createdAt","desc").limit(100).onSnapshot(snap=>{
      adminList.replaceChildren();snap.forEach(doc=>renderComment(adminList,doc,true));
      $("adminStatus").textContent=snap.size+" comentario(s) en total.";
-   },e=>{$("adminStatus").textContent="Acceso denegado. Configura tu UID como administrador en firestore.rules.";console.error(e)});
+   },e=>{$("adminStatus").textContent="Error cargando administración: "+(e.code||e.message||"error desconocido")+". Comprueba el UID y las reglas publicadas.";console.error(e)});
  }catch(e){$("adminStatus").textContent="No se pudieron cargar los comentarios."}
 });
 loadPublic();
