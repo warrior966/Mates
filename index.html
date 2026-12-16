@@ -178,13 +178,17 @@ function renderComment(target,doc,admin){
   }
   target.append(card);
 }
-async function loadPublic(){
+let publicUnsubscribe=null;
+function loadPublic(){
   if(!db){$("publicStatus").textContent="Firebase no está configurado.";return}
-  try{
-    const snap=await db.collection("comments").where("public","==",true).orderBy("createdAt","desc").limit(100).get();
+  if(publicUnsubscribe)publicUnsubscribe();
+  publicUnsubscribe=db.collection("comments").where("public","==",true).orderBy("createdAt","desc").limit(100).onSnapshot(snap=>{
     publicList.replaceChildren();snap.forEach(doc=>renderComment(publicList,doc,false));
     $("publicStatus").textContent=snap.size+" comentario(s) público(s).";
-  }catch(e){console.error(e);$("publicStatus").textContent="No se pudieron cargar los comentarios. Comprueba las reglas e índices de Firestore."}
+  },e=>{
+    console.error("Error cargando comentarios públicos:",e);
+    $("publicStatus").textContent="Error al cargar: "+(e.code||"desconocido")+". Comprueba que hayas publicado firestore.rules en Firebase Console.";
+  });
 }
 $("sendComment").addEventListener("click",async()=>{
  const status=$("sendStatus"),body=$("commentText").value.trim(),name=$("commentName").value.trim();
