@@ -182,8 +182,10 @@ let publicUnsubscribe=null;
 function loadPublic(){
   if(!db){$("publicStatus").textContent="Firebase no está configurado.";return}
   if(publicUnsubscribe)publicUnsubscribe();
-  publicUnsubscribe=db.collection("comments").where("public","==",true).orderBy("createdAt","desc").limit(100).onSnapshot(snap=>{
-    publicList.replaceChildren();snap.forEach(doc=>renderComment(publicList,doc,false));
+  publicUnsubscribe=db.collection("comments").where("public","==",true).limit(100).onSnapshot(snap=>{
+    publicList.replaceChildren();
+    const docs=snap.docs.slice().sort((a,b)=>{const ta=a.data().createdAt?.toMillis?.()||0;const tb=b.data().createdAt?.toMillis?.()||0;return tb-ta});
+    docs.forEach(doc=>renderComment(publicList,doc,false));
     $("publicStatus").textContent=snap.size+" comentario(s) público(s).";
   },e=>{
     console.error("Error cargando comentarios públicos:",e);
