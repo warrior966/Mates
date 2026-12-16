@@ -99,7 +99,10 @@ footer{text-align:center;color:#94a3b8;font-size:.82rem;padding:18px}
 <label for="commentText" style="margin-top:12px">Tu comentario</label><textarea id="commentText" maxlength="1000" placeholder="Escribe tu comentario..." style="width:100%;min-height:110px;padding:11px;border:1px solid #cbd5e1;border-radius:10px;font:inherit"></textarea>
 <div class="actions"><button class="primary" id="sendComment">Enviar comentario</button></div><p id="sendStatus" class="note" aria-live="polite"></p></div>
 <div class="question"><h3>Comentarios públicos</h3><p class="note">Comentarios aprobados por el administrador.</p><p id="publicStatus" class="note" aria-live="polite"></p><div id="publicComments"></div></div>
-<div class="question"><h3>Administración</h3><p class="note">Inicia sesión con Google para revisar y aprobar comentarios.</p><div class="actions"><button class="primary" id="loginAdmin">Iniciar sesión con Google</button><button class="secondary hidden" id="logoutAdmin">Cerrar sesión</button></div><p id="adminStatus" class="note" aria-live="polite"></p><div id="adminComments"></div></div>
+<div class="question"><h3>Administración</h3><p class="note">Accede con el correo y la contraseña de tu cuenta administradora.</p>
+<label for="adminEmail">Correo electrónico</label><input id="adminEmail" type="email" autocomplete="username" placeholder="tu correo" style="width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:10px;font:inherit">
+<label for="adminPassword" style="margin-top:12px">Contraseña</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="Tu contraseña" style="width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:10px;font:inherit">
+<div class="actions"><button class="primary" id="loginAdmin">Iniciar sesión</button><button class="secondary hidden" id="logoutAdmin">Cerrar sesión</button></div><p id="adminStatus" class="note" aria-live="polite"></p><div id="adminComments"></div></div>
 </section>
 </div><footer>Hecho para estudiar matemáticas · Tus respuestas se corrigen en este dispositivo.</footer></main>
 <script>
@@ -194,7 +197,7 @@ $("sendComment").addEventListener("click",async()=>{
 });
 $("loginAdmin").addEventListener("click",async()=>{
  if(!auth)return;
- try{const provider=new firebase.auth.GoogleAuthProvider();await auth.signInWithPopup(provider)}catch(e){console.error(e);$("adminStatus").textContent="No se pudo iniciar sesión. Comprueba que Google esté activado en Firebase Authentication."}
+ try{await auth.signInWithEmailAndPassword($("adminEmail").value.trim(),$("adminPassword").value)}catch(e){console.error(e);$("adminStatus").textContent=e.code==="auth/invalid-credential"||e.code==="auth/wrong-password"||e.code==="auth/user-not-found"?"Correo o contraseña incorrectos.":"No se pudo iniciar sesión. Comprueba que Email/Password esté activado en Firebase Authentication."}
 });
 $("logoutAdmin").addEventListener("click",()=>auth.signOut());
 let adminUnsubscribe=null;
