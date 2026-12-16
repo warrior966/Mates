@@ -1,42 +1,34 @@
 # Mates
 
-Aplicación estática de estudio y examen, con comentarios almacenados en Cloud Firestore.
+Aplicación estática de estudio y examen, con comentarios en Firebase Firestore compatible con el plan Spark.
 
-## Configuración de Firebase
+## Configuración de Firebase (Spark)
 
-### 1. Crear el proyecto
+1. En Firebase Console, crea o abre el proyecto y registra una aplicación web.
+2. En **Firestore Database**, crea la base de datos.
+3. En **Authentication → Sign-in method**, activa el proveedor **Google**.
+4. En **Authentication → Settings → Authorized domains**, comprueba que el dominio donde publicas Mates está autorizado.
+5. En `index.html`, comprueba que `firebaseConfig` contiene los valores de tu aplicación web.
 
-1. Entra en https://console.firebase.google.com/ y crea un proyecto.
-2. En **Añadir app** elige la app web (icono `</>`) y registra Mates.
-3. En **Firestore Database**, crea la base de datos. Puedes empezar en modo producción: las reglas de este repositorio bloquean el acceso directo desde el navegador.
-4. Activa el plan Blaze si Firebase te lo solicita para desplegar Cloud Functions (consulta antes sus precios y límites).
+## Configurar quién administra los comentarios
 
-### 2. Poner la configuración web
+1. Publica/abre la web y pulsa **Comentarios → Iniciar sesión con Google** con tu cuenta administradora.
+2. En Firebase Console, abre **Authentication → Users** y copia el **UID** de esa cuenta.
+3. En el repositorio, abre `firestore.rules` y sustituye `UID_DEL_ADMIN` por ese UID.
+4. Copia el contenido actualizado de `firestore.rules` en **Firestore Database → Rules** en Firebase Console y pulsa **Publish**.
 
-En `index.html`, busca `const firebaseConfig` y sustituye los marcadores por `apiKey`, `authDomain`, `projectId` y `appId` de la app web de Firebase. Estos valores identifican el proyecto; no son contraseñas.
+No compartas tu UID públicamente si no es necesario. Nunca pongas contraseñas ni claves privadas en el repositorio.
 
-### 3. Añadir los secretos en GitHub
+## Cómo funcionan los comentarios
 
-En GitHub abre **Mates → Settings → Secrets and variables → Actions → New repository secret** y añade:
+- Cualquier visitante puede enviar un comentario (máximo 1000 caracteres).
+- Los comentarios nuevos quedan privados con `public: false`.
+- Solo el administrador identificado por su UID puede ver todos los comentarios, aprobarlos, retirar su publicación o eliminarlos.
+- Los visitantes solo pueden leer comentarios aprobados.
+- El contenido se muestra usando `textContent`, no como HTML.
 
-- `COMMENTS_ACCESS_CODE`: el código privado que se usará para consultar los comentarios.
-- `FIREBASE_PROJECT_ID`: el ID del proyecto Firebase.
-- `FIREBASE_SERVICE_ACCOUNT`: el JSON de una cuenta de servicio de Google Cloud autorizada para desplegar Cloud Functions y reglas de Firestore.
+## Importante
 
-No publiques estos valores ni los añadas al repositorio. La cuenta de servicio debe tener solo los permisos necesarios.
+Este sistema usa Firestore y Firebase Authentication, sin Cloud Functions, Cloud Build ni plan Blaze. El despliegue de reglas se hace desde Firebase Console; no hace falta usar CLI ni GitHub Actions.
 
-### 4. Despliegue automático
-
-No tienes que instalar herramientas ni ejecutar comandos en tu ordenador. El workflow `.github/workflows/deploy-firebase.yml` se ejecuta al subir cambios del backend a `main`, o manualmente desde la pestaña **Actions**.
-
-GitHub Actions toma `COMMENTS_ACCESS_CODE` del secreto de GitHub, crea un archivo temporal durante el despliegue (no se sube al repositorio) y despliega las funciones y las reglas de Firestore. El código de acceso no se guarda en Firebase Secret Manager.
-
-Si cambias `COMMENTS_ACCESS_CODE`, vuelve a ejecutar el workflow desde **Actions** para que las funciones desplegadas utilicen el nuevo código.
-
-### 5. Publicar la web y probar
-
-Publica `index.html` donde alojes la web (por ejemplo GitHub Pages) y prueba el envío y la consulta de comentarios.
-
-## Cómo funciona el control de acceso
-
-El navegador nunca descarga los comentarios directamente desde Firestore. La función `getComments` comprueba el código en el servidor. Las reglas de Firestore deniegan lecturas y escrituras directas desde el navegador. El código es compartido: cualquier persona que lo conozca puede ver todos los comentarios. Para un control individual de usuarios, haría falta añadir Firebase Authentication. También conviene activar App Check y medidas antispam antes de abrir la web al público.
+Como los envíos son públicos, pueden recibir spam. Las reglas limitan tamaño y campos, pero no sustituyen un sistema antispam ni Firebase App Check.
