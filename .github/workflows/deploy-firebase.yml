@@ -18,36 +18,35 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
       - name: Authenticate to Google Cloud
         uses: google-github-actions/auth@v2
         with:
           credentials_json: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
 
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: "20"
 
       - name: Install Firebase CLI
         run: npm install --global firebase-tools
 
-      - name: Install Functions dependencies
+      - name: Install backend dependencies
         working-directory: functions
         run: npm install
 
-      - name: Upload comments access code to Firebase Secret Manager
+      - name: Create temporary server-side secret file
+        working-directory: functions
         env:
           COMMENTS_ACCESS_CODE: ${{ secrets.COMMENTS_ACCESS_CODE }}
-          FIREBASE_PROJECT_ID: ${{ secrets.FIREBASE_PROJECT_ID }}
         run: |
-          test -n "$COMMENTS_ACCESS_CODE" || (echo "Falta el secreto COMMENTS_ACCESS_CODE" >&2; exit 1)
-          test -n "$FIREBASE_PROJECT_ID" || (echo "Falta el secreto FIREBASE_PROJECT_ID" >&2; exit 1)
-          printf '%s' "$COMMENTS_ACCESS_CODE" | firebase functions:secrets:set COMMENTS_ACCESS_CODE --data-file - --project "$FIREBASE_PROJECT_ID"
+          test -n "$COMMENTS_ACCESS_CODE" || (echo "Falta COMMENTS_ACCESS_CODE en GitHub Secrets" >&2; exit 1)
+          node -e 'require("node:fs").writeFileSync("access-code.js", "exports.COMMENTS_ACCESS_CODE = " + JSON.stringify(process.env.COMMENTS_ACCESS_CODE) + ";\n", { mode: 0o600 })'
 
       - name: Deploy Functions and Firestore rules
         env:
           FIREBASE_PROJECT_ID: ${{ secrets.FIREBASE_PROJECT_ID }}
-        run: firebase deploy --only functions,firestore:rules --project "$FIREBASE_PROJECT_ID" --non-interactive
+        run: |
+          test -n "$FIREBASE_PROJECT_ID" || (echo "Falta FIREBASE_PROJECT_ID en GitHub Secrets" >&2; exit 1)
+          firebase deploy --only functions,firestore:rules --project "$FIREBASE_PROJECT_ID" --non-interactive
