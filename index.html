@@ -48,6 +48,7 @@ footer{text-align:center;color:#94a3b8;font-size:.82rem;padding:18px}
 <nav class="tabs" aria-label="Secciones principales">
 <button class="tab" id="studyTab" aria-selected="true">📚 Estudiar</button>
 <button class="tab" id="examTab" aria-selected="false">✍️ Examinar</button>
+<button class="tab" id="commentsTab" aria-selected="false">💬 Comentarios</button>
 </nav>
 <section class="content" id="study">
 <h2>Teoría para estudiar</h2><p class="lead">Los conceptos de los recuadros amarillos de tus fotos, organizados por tema.</p>
@@ -91,6 +92,15 @@ footer{text-align:center;color:#94a3b8;font-size:.82rem;padding:18px}
 <div id="result" class="result hidden" aria-live="polite"></div>
 <p class="note">Corrección automática orientativa: se buscan ideas clave y expresiones equivalentes definidas en la rúbrica. No es una IA; una respuesta correcta escrita de otra forma podría necesitar revisión manual.</p>
 </section>
+<section class="content hidden" id="comments">
+<h2>Comentarios</h2>
+<p class="lead">Puedes dejar un comentario. Para consultar los comentarios publicados hace falta el código de acceso.</p>
+<div class="question"><label for="commentName">Nombre (opcional)</label><input id="commentName" maxlength="40" placeholder="Tu nombre" style="width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:10px;font:inherit">
+<label for="commentText" style="margin-top:12px">Tu comentario</label><textarea id="commentText" maxlength="1000" placeholder="Escribe tu comentario..." style="width:100%;min-height:110px;padding:11px;border:1px solid #cbd5e1;border-radius:10px;font:inherit"></textarea>
+<div class="actions"><button class="primary" id="sendComment">Enviar comentario</button></div><p id="sendStatus" class="note" aria-live="polite"></p></div>
+<div class="question"><label for="accessCode">Código para ver los comentarios</label><input id="accessCode" type="password" autocomplete="off" placeholder="Introduce el código" style="width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:10px;font:inherit">
+<div class="actions"><button class="primary" id="loadComments">Ver comentarios</button></div><p id="readStatus" class="note" aria-live="polite"></p><div id="commentsList"></div></div>
+</section>
 </div><footer>Hecho para estudiar matemáticas · Tus respuestas se corrigen en este dispositivo.</footer></main>
 <script>
 const questions = [
@@ -126,4 +136,41 @@ document.getElementById("tolerance").addEventListener("input",e=>document.getEle
 function show(which){const study=which==="study";document.getElementById("study").classList.toggle("hidden",!study);document.getElementById("exam").classList.toggle("hidden",study);document.getElementById("studyTab").setAttribute("aria-selected",String(study));document.getElementById("examTab").setAttribute("aria-selected",String(!study))}
 document.getElementById("studyTab").addEventListener("click",()=>show("study"));document.getElementById("examTab").addEventListener("click",()=>show("exam"));
 </script>
-</body></html>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-functions-compat.js"></script>
+<script>
+/* Firebase web config: estos valores identifican tu proyecto; no son contraseñas.
+   Sustituye los marcadores siguiendo las instrucciones del README. */
+const firebaseConfig = {
+  apiKey: "PEGA_AQUI_API_KEY",
+  authDomain: "PEGA_AQUI_PROJECT_ID.firebaseapp.com",
+  projectId: "PEGA_AQUI_PROJECT_ID",
+  appId: "PEGA_AQUI_APP_ID"
+};
+let commentApi = null;
+try {
+ if(firebaseConfig.apiKey !== "PEGA_AQUI_API_KEY" && firebaseConfig.projectId !== "PEGA_AQUI_PROJECT_ID"){
+   firebase.initializeApp(firebaseConfig);
+   commentApi = firebase.app().functions("europe-west1");
+ }
+} catch(e){ console.error("Firebase no está configurado",e); }
+const sendCommentBtn=document.getElementById("sendComment");
+sendCommentBtn.addEventListener("click",async()=>{
+ const status=document.getElementById("sendStatus"), body=document.getElementById("commentText").value.trim(), name=document.getElementById("commentName").value.trim();
+ if(!body){status.textContent="Escribe un comentario antes de enviarlo.";return}
+ if(!commentApi){status.textContent="Firebase aún no está configurado. Sigue los pasos de instalación.";return}
+ sendCommentBtn.disabled=true;status.textContent="Enviando…";
+ try{await commentApi.httpsCallable("submitComment")({name,body});document.getElementById("commentText").value="";status.textContent="¡Comentario enviado! Solo será visible con el código de acceso."}
+ catch(e){status.textContent="No se pudo enviar el comentario. Inténtalo más tarde."}
+ finally{sendCommentBtn.disabled=false}
+});
+document.getElementById("loadComments").addEventListener("click",async()=>{
+ const status=document.getElementById("readStatus"), list=document.getElementById("commentsList"), code=document.getElementById("accessCode").value;
+ if(!code){status.textContent="Introduce el código de acceso.";return}
+ if(!commentApi){status.textContent="Firebase aún no está configurado. Sigue los pasos de instalación.";return}
+ status.textContent="Comprobando código…";list.replaceChildren();
+ try{const res=await commentApi.httpsCallable("getComments")({code});status.textContent=res.data.comments.length+" comentario(s).";
+ res.data.comments.forEach(c=>{const card=document.createElement("article");card.className="question";const title=document.createElement("strong");title.textContent=c.name||"Anónimo";const date=document.createElement("p");date.className="note";date.textContent=c.createdAt?new Date(c.createdAt).toLocaleString("es-ES"):"";const body=document.createElement("p");body.textContent=c.body;card.append(title,date,body);list.appendChild(card)})}
+ catch(e){status.textContent=e.code==="functions/permission-denied"?"Código incorrecto.": "No se pudieron cargar los comentarios."}
+});
+</script></body></html>
