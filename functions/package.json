@@ -1,0 +1,12 @@
+{
+  "name": "mates-cloud-functions",
+  "description": "Backend seguro para comentarios de Mates",
+  "scripts": { "serve": "firebase emulators:start --only functions,firestore", "deploy": "firebase deploy --only functions,firestore:rules" },
+  "engines": { "node": "20" },
+  "main": "index.js",
+  "dependencies": {
+    "firebase-admin": "^12.7.0",
+    "firebase-functions": "^6.1.1"
+  },
+  "private": true
+}
