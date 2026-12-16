@@ -84,17 +84,11 @@ footer{text-align:center;color:#94a3b8;font-size:.82rem;padding:18px}
 </div><footer>Hecho para estudiar matemáticas · Tus respuestas se corrigen en este dispositivo.</footer></main>
 <script>
 const questions = [
- {id:"q1",topic:"Expresión algebraica",q:"¿Qué es una expresión algebraica?",criteria:[["combinación","combinacion","mezcla"],["números","numeros"],["letras","variables"],["signos aritméticos","signos aritmeticos","operaciones","operaciones aritméticas"]],weight:[2.5,2,2,3.5]},
- {id:"q2",topic:"Expresión algebraica",q:"¿Cómo se llaman las letras de una expresión algebraica y por qué?",criteria:[["variables"],["cualquier valor","cualquier valor","distintos valores","pueden tomar"]],weight:[5,5]},
- {id:"q3",topic:"Monomio",q:"Define qué es un monomio.",criteria:[["expresión algebraica","expresion algebraica"],["producto","multiplicación","multiplicacion"],["número","numero","coeficiente"],["variables","parte literal","parte literal"]],weight:[2,2,3,3]},
- {id:"q4",topic:"Monomio",q:"¿Qué es el coeficiente y qué es la parte literal?",criteria:[["número","numero"],["variables","letras"],["coeficiente"],["parte literal","parte literal"]],weight:[2.5,2.5,2.5,2.5]},
- {id:"q5",topic:"Monomio",q:"¿Cómo se calcula el grado de un monomio?",criteria:[["suma"],["exponentes"],["parte literal"]],weight:[3,4,3]},
- {id:"q6",topic:"Monomio",q:"¿Cuándo son semejantes dos o más monomios?",criteria:[["misma"],["parte literal"]],weight:[4,6]},
- {id:"q7",topic:"Polinomio",q:"¿Qué es un polinomio y cómo se llaman los monomios que lo componen?",criteria:[["expresión algebraica","expresion algebraica"],["suma","resta"],["dos o más","dos o mas","varios"],["términos","terminos"]],weight:[2,3,2,3]},
- {id:"q8",topic:"Polinomio",q:"¿Qué es el término independiente?",criteria:[["no tiene parte literal","sin parte literal"],["no depende de ninguna variable","no depende"],["valor fijo","fijo"]],weight:[4,3,3]},
- {id:"q9",topic:"Polinomio",q:"¿Cómo se determina el grado de un polinomio?",criteria:[["mayor grado","grado mayor"],["monomios","términos","terminos"],["lo componen","que lo componen"]],weight:[5,3,2]},
- {id:"q10",topic:"Polinomio",q:"¿Qué es el valor numérico de un polinomio?",criteria:[["sustituir","sustitución","sustitucion"],["variables"],["números","numeros"],["operar","resultado"]],weight:[3,2,2,3]},
- {id:"q11",topic:"Polinomio",q:"¿Qué significa que un polinomio esté ordenado y reducido?",criteria:[["mayor a menor grado","mayor grado","orden"],["monomios semejantes","semejantes"],["operados","operar","reducidos","reducida"]],weight:[3,3,4]}
+ {id:"q1",topic:"Expresión algebraica",q:"Según la teoría, ¿qué es una expresión algebraica?",criteria:[["combinación","combinacion"],["números","numeros"],["letras"],["signos aritméticos","signos aritmeticos"]],weight:[2.5,2.5,2.5,2.5]},
+ {id:"q2",topic:"Expresión algebraica",q:"¿Cómo se llaman las letras de las expresiones algebraicas y por qué?",criteria:[["variables"],["pueden tomar"],["cualquier valor"]],weight:[4,3,3]},
+ {id:"q3",topic:"Monomio",q:"¿Qué es un monomio? Incluye qué representan el coeficiente y la parte literal.",criteria:[["expresión algebraica","expresion algebraica"],["producto"],["número","numero"],["variables"],["coeficiente"],["parte literal"]],weight:[2,2,1.5,1.5,1.5,1.5]},
+ {id:"q4",topic:"Monomio",q:"¿Cómo se calcula el grado de un monomio?",criteria:[["suma"],["exponentes"],["parte literal"]],weight:[3,4,3]},
+ {id:"q5",topic:"Polinomio",q:"¿Qué es un polinomio y cómo se llaman los monomios no semejantes que lo componen?",criteria:[["expresión algebraica","expresion algebraica"],["suma","resta"],["dos o más","dos o mas"],["monomios"],["términos","terminos"]],weight:[2,2,2,2,2]}
 ];
 const norm=s=>s.toLocaleLowerCase("es").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9³²]+/g," ").trim();
 const questionsEl=document.getElementById("questions");
