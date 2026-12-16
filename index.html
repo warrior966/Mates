@@ -84,11 +84,9 @@ footer{text-align:center;color:#94a3b8;font-size:.82rem;padding:18px}
 </div><footer>Hecho para estudiar matemáticas · Tus respuestas se corrigen en este dispositivo.</footer></main>
 <script>
 const questions = [
- {id:"q1",topic:"Expresión algebraica",q:"Según la teoría, ¿qué es una expresión algebraica?",criteria:[["combinación","combinacion"],["números","numeros"],["letras"],["signos aritméticos","signos aritmeticos"]],weight:[2.5,2.5,2.5,2.5]},
- {id:"q2",topic:"Expresión algebraica",q:"¿Cómo se llaman las letras de las expresiones algebraicas y por qué?",criteria:[["variables"],["pueden tomar"],["cualquier valor"]],weight:[4,3,3]},
- {id:"q3",topic:"Monomio",q:"¿Qué es un monomio? Incluye qué representan el coeficiente y la parte literal.",criteria:[["expresión algebraica","expresion algebraica"],["producto"],["número","numero"],["variables"],["coeficiente"],["parte literal"]],weight:[2,2,1.5,1.5,1.5,1.5]},
- {id:"q4",topic:"Monomio",q:"¿Cómo se calcula el grado de un monomio?",criteria:[["suma"],["exponentes"],["parte literal"]],weight:[3,4,3]},
- {id:"q5",topic:"Polinomio",q:"¿Qué es un polinomio y cómo se llaman los monomios no semejantes que lo componen?",criteria:[["expresión algebraica","expresion algebraica"],["suma","resta"],["dos o más","dos o mas"],["monomios"],["términos","terminos"]],weight:[2,2,2,2,2]}
+ {id:"q1",topic:"Expresión algebraica · Recuadro amarillo 1",q:"Define qué es una expresión algebraica y explica cómo se llaman sus letras y por qué.",criteria:[["combinación","combinacion"],["números","numeros"],["letras"],["signos aritméticos","signos aritmeticos"],["variables"],["pueden tomar"],["cualquier valor"]],weight:[2,1.5,1.5,1.5,1,1.25,1.25]},
+ {id:"q2",topic:"Monomio · Recuadro amarillo 2",q:"Define qué es un monomio e indica qué es el coeficiente, qué es la parte literal y cómo se calcula su grado.",criteria:[["expresión algebraica","expresion algebraica"],["producto"],["número","numero"],["coeficiente"],["variables"],["parte literal"],["suma"],["exponentes"]],weight:[1.5,1.5,1,1,1,1,1.5,1.5]},
+ {id:"q3",topic:"Polinomio · Recuadro amarillo 3",q:"¿Qué es un polinomio y cómo se llaman los monomios no semejantes que lo componen?",criteria:[["expresión algebraica","expresion algebraica"],["suma","resta"],["dos o más","dos o mas"],["monomios"],["no semejantes"],["términos","terminos"]],weight:[2,2,1.5,1.5,1.5,1.5]}
 ];
 const norm=s=>s.toLocaleLowerCase("es").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9³²]+/g," ").trim();
 const questionsEl=document.getElementById("questions");
